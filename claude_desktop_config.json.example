@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "feishu-bridge": {
+      "command": "python",
+      "args": ["run.py", "-c", "config.yaml"],
+      "cwd": "E:/work/programs/feishu/feishu-bridge"
+    }
+  }
+}

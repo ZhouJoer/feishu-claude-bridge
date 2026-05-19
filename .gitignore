@@ -1,0 +1,28 @@
+# 敏感配置（含真实 app_secret）
+config.yaml
+.claude/
+
+# 运行时数据
+data/
+sessions.json
+C:/feishu-bridge-data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 虚拟环境
+venv/
+.venv/

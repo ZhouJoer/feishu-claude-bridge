@@ -1,0 +1,72 @@
+# feishu-bridge Configuration
+# Copy to config.yaml and fill in your credentials.
+#
+# All values can also be set via environment variables (see README).
+
+feishu:
+  # Feishu App credentials (required)
+  app_id: "cli_xxxxxxxxxxxxxxx"               # or env: FEISHU_APP_ID
+  app_secret: "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"  # or env: FEISHU_APP_SECRET
+
+webhook:
+  # Webhook server for receiving Feishu events
+  host: "0.0.0.0"        # Listen address
+  port: 18080             # Listen port
+  path: "/webhook/feishu" # Webhook endpoint path
+  verify_token: ""        # Optional verify token for event subscription
+
+# Run mode: relay | webhook | longconn
+# relay = auto-select (longconn preferred, webhook fallback)
+mode: "relay"
+
+# API backend: auto | lark-cli | rest
+# auto = auto-select (lark-cli preferred, rest fallback)
+# lark-cli = use lark-cli subprocess (recommended)
+# rest = use legacy httpx REST (deprecated, removed in v0.4.0)
+api_backend: "auto"
+
+# ── Lark CLI configuration (used when api_backend is lark-cli/auto) ──
+lark_cli:
+  binary: "lark-cli"      # Path to lark-cli binary
+  profile: ""             # lark-cli profile name (multi-tenant)
+  timeout: 60             # Timeout per lark-cli call (seconds)
+
+# Data directory for file storage and state persistence
+# Defaults to <project_root>/data/
+# data_dir: "./data"
+
+# Default chat_id to send messages to (optional)
+default_chat_id: ""
+
+# Allowed Feishu users (open_id list) - empty = allow all
+allowed_users: []
+
+poll_interval: 30
+session_timeout: 600
+
+# ── Claude CLI configuration ───────────────────────────────────
+claude_cli:
+  binary: "claude"              # Path to claude binary
+  model: ""                     # Default model (empty = Claude default)
+  timeout: 300                  # Timeout per call (seconds)
+  max_turns: 50                 # --max-turns safety limit
+  max_concurrent: 5             # Max concurrent Claude processes
+  workdir_base: "data/workdirs" # Base workdir (chat_id subdir created per chat)
+  shared_workdir: false         # true = all chats share one workdir
+  no_thinking: true             # --no-thinking for cleaner output
+  extra_args: []                # Additional CLI args, e.g. ["--allowedTools", "Bash,Read,Write"]
+
+# ── Session configuration ──────────────────────────────────────
+session:
+  timeout: 1800                 # Session timeout (seconds), 30 min
+  cleanup_on_clear: true        # Delete temp files on /clear
+  cleanup_on_shutdown: false    # Delete all temp files on shutdown
+  file_max_age_hours: 24        # Max age for orphan temp files
+
+# ── Permissions ────────────────────────────────────────────────
+permissions:
+  allowed_users: []             # Allowed user open_ids, empty = anyone
+  admin_users: []               # Admin user open_ids
+  blocked_users: []             # Blocked user open_ids
+  group_chat_require_mention: true  # Require @bot mention in group chats
+  welcome_new_user: true        # Send welcome message to new users
